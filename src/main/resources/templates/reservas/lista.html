@@ -40,21 +40,18 @@
                             </td>
 
                             <td>
-                                <div class="d-flex justify-content-center gap-2">
-                                    <!-- Anfitrião dono da hospedagem: Confirmar ou Cancelar se estiver pendente -->
+                                <div class="d-flex justify-content-center gap-2"> 
                                     <form th:if="${usuario != null and usuario.tipoUsuario.name() == 'Anfitriao' and reserva.hospedagem.anfitriao.id == usuario.id and reserva.statusReserva.name() == 'pendente'}"
                                           th:action="@{/reservas/status/{id}(id=${reserva.id})}" method="post" class="d-flex gap-2 m-0">
                                         <button type="submit" name="status" value="confirmada" class="btn btn-primary btn-sm">Confirmar</button>
                                         <button type="submit" name="status" value="cancelada" class="btn btn-secondary btn-sm">Cancelar</button>
                                     </form>
 
-                                    <!-- Hóspede dono da reserva: Cancelar se estiver pendente -->
                                     <form th:if="${usuario != null and usuario.tipoUsuario.name() == 'Hospede' and reserva.usuario.id == usuario.id and reserva.statusReserva.name() == 'pendente'}"
                                           th:action="@{/reservas/status/{id}(id=${reserva.id})}" method="post" class="m-0">
                                         <button type="submit" name="status" value="cancelada" class="btn btn-secondary btn-sm">Cancelar</button>
                                     </form>
 
-                                    <!-- Remover: apenas o dono da hospedagem ou o hóspede da reserva -->
                                     <a th:if="${usuario != null and (reserva.hospedagem.anfitriao.id == usuario.id or reserva.usuario.id == usuario.id)}"
                                        th:href="@{/reservas/remover/{id}(id=${reserva.id})}"
                                        class="btn btn-danger btn-sm"
