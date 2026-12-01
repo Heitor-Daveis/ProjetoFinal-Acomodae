@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(conteudo)">
+<head>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <title>Document</title>
+</head>
+<body>
+        <header>
+        <h1 class="titulo" href="inicio">Acomodaê</h1>
+    
+            <div class="menu-inicio" href="menu">
+            <ul>
+                <li><a href="/hospedagens/hospedagem">Hospedagens</a></li>
+
+                <li th:if="${session.usuario != null and session.usuario.tipoUsuario.name() == 'Anfitriao'}">
+                    <a href="/hospedagens/cadastro">Nova hospedagem</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/reservas/lista" 
+                    th:text="${session.usuario.tipoUsuario.name() == 'Hospede' ? 'Minhas reservas' : 'Lista de reservas'}">
+                    </a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/reservas/cadastro">Nova reserva</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a th:href="@{/usuarios/atualizar}">Minha Conta</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/usuarios/logout">Sair</a>
+                </li>
+
+                <li th:if="${session.usuario == null}">
+                    <a href="/usuarios/cadastro">Novo usuário</a>
+                </li>
+
+                <li th:if="${session.usuario == null}">
+                    <a href="/usuarios/login">Entrar</a>
+                </li>
+
+            </ul>
+        </div>
+    </header>
+    <th:block th:replace="${conteudo}">
+
+    
+    </th:block>
+
+    <footer class="app-footer">
+         <p>&copy; 2026 - Sistema Acomodaê</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

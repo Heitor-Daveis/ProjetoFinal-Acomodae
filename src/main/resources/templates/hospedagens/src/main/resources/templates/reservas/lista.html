@@ -1,0 +1,73 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::main})}">
+<body>
+    <main class="container">
+        <section class="hero">
+            <h2>Reservas</h2>
+
+            <p th:if="${mensagem}" th:text="${mensagem}"></p>
+
+            <div class="table-container">
+                <table class="table table-hover align-middle tabela-acomodae mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Hospedagem</th>
+                            <th>Hóspede</th>
+                            <th>Entrada</th>
+                            <th>Saída</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="reserva : ${reservas}">
+                            <td th:text="${reserva.id}"></td>
+                            <td class="fw-semibold" th:text="${reserva.hospedagem.titulo}"></td>
+                            <td th:text="${reserva.usuario.nome}"></td>
+                            <td th:text="${#temporals.format(reserva.dataHoraEntrada, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${#temporals.format(reserva.dataHoraSaida, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td class="text-nowrap" th:text="${'R$ ' + #numbers.formatDecimal(reserva.valorTotal, 1, 'POINT', 2, 'COMMA')}"></td>
+                            
+                            <td>
+                                <span th:if="${reserva.statusReserva.name() == 'confirmada'}" 
+                                      class="badge" style="background-color: #88b098; color: white;">Confirmada</span>
+                                <span th:if="${reserva.statusReserva.name() == 'pendente'}" 
+                                      class="badge" style="background-color: #fcecef; color: #d47684; border: 1px solid #e58e9b;">Pendente</span>
+                                <span th:if="${reserva.statusReserva.name() == 'cancelada'}" 
+                                      class="badge" style="background-color: #e58e9b; color: white;">Cancelada</span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <!-- Anfitrião dono da hospedagem: Confirmar ou Cancelar se estiver pendente -->
+                                    <form th:if="${usuario != null and usuario.tipoUsuario.name() == 'Anfitriao' and reserva.hospedagem.anfitriao.id == usuario.id and reserva.statusReserva.name() == 'pendente'}"
+                                          th:action="@{/reservas/status/{id}(id=${reserva.id})}" method="post" class="d-flex gap-2 m-0">
+                                        <button type="submit" name="status" value="confirmada" class="btn btn-primary btn-sm">Confirmar</button>
+                                        <button type="submit" name="status" value="cancelada" class="btn btn-secondary btn-sm">Cancelar</button>
+                                    </form>
+
+                                    <!-- Hóspede dono da reserva: Cancelar se estiver pendente -->
+                                    <form th:if="${usuario != null and usuario.tipoUsuario.name() == 'Hospede' and reserva.usuario.id == usuario.id and reserva.statusReserva.name() == 'pendente'}"
+                                          th:action="@{/reservas/status/{id}(id=${reserva.id})}" method="post" class="m-0">
+                                        <button type="submit" name="status" value="cancelada" class="btn btn-secondary btn-sm">Cancelar</button>
+                                    </form>
+
+                                    <!-- Remover: apenas o dono da hospedagem ou o hóspede da reserva -->
+                                    <a th:if="${usuario != null and (reserva.hospedagem.anfitriao.id == usuario.id or reserva.usuario.id == usuario.id)}"
+                                       th:href="@{/reservas/remover/{id}(id=${reserva.id})}"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Tem certeza que deseja remover esta reserva?');">
+                                       Remover
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

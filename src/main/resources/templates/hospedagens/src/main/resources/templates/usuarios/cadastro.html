@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <title th:text="${usuario != null} ? 'Minha Conta - Acomodaê' : 'Cadastro de Usuário'">Cadastro de Usuário</title>
+</head>
+<body>
+    <header>
+        <h1 class="titulo" href="/">Acomodaê</h1>
+    
+        <div class="menu-inicio" href="menu">
+            <ul>
+                <li><a href="/hospedagens/hospedagem">Hospedagens</a></li>
+
+                <li th:if="${session.usuario != null and session.usuario.tipoUsuario.name() == 'Anfitriao'}">
+                    <a href="/hospedagens/cadastro">Nova hospedagem</a>
+                </li>
+                
+                <li th:if="${session.usuario != null}">
+                    <a href="/reservas/lista" 
+                    th:text="${session.usuario.tipoUsuario.name() == 'Hospede' ? 'Minhas reservas' : 'Lista de reservas'}">
+                    </a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/reservas/cadastro">Nova reserva</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/usuarios/atualizar">Minha conta</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/usuarios/logout">Sair</a>
+                </li>
+
+                <li th:if="${session.usuario == null}">
+                    <a href="/usuarios/cadastro">Novo usuário</a>
+                </li>
+
+                <li th:if="${session.usuario == null}">
+                    <a href="/usuarios/login">Entrar</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2 th:text="${usuario != null} ? 'Minha Conta (Alterar Dados)' : 'Cadastrar Novo Usuário'">Cadastrar Novo Usuário</h2>
+            <h3 th:if="${mensagem}" th:text="${mensagem}"></h3>
+
+            <form th:action="${usuario != null} ? @{/usuarios/atualizar} : @{/usuarios/cadastro}" method="post" class="form-grid">
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" name="nome" id="nome" th:value="${usuario != null ? usuario.nome : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" name="email" id="email" th:value="${usuario != null ? usuario.email : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha: </label>
+                    <input type="password" name="senha" id="senha" th:value="${usuario != null ? usuario.senha : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Telefone:</label>
+                    <input type="text" name="telefone" id="telefone" th:value="${usuario != null ? usuario.telefone : ''}" required/>
+                </div>
+
+                <div class="form-group" th:if="${usuario == null}">
+                    <label for="tipo-u">Tipo de usuário:</label>
+                    <select name="tipo-u" id="tipo-u">
+                        <option value="hospede">Hospede</option>
+                        <option value="anfitriao">Anfitrião</option>
+                    </select>
+                </div>    
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" th:text="${usuario != null} ? 'Salvar Alterações' : 'Salvar'">Salvar</button>
+                    <a th:href="${usuario != null} ? @{/hospedagens/hospedagem} : @{/}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+
+            <a th:if="${usuario == null}" href="/usuarios/login" class="btn btn-lista">
+                Fazer login
+            </a>
+
+            <a th:if="${usuario != null}" href="/usuarios/remover" class="btn btn-secondary"
+               onclick="return confirm('Tem certeza que deseja excluir sua conta permanentemente?');">
+                Excluir minha conta
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Acomodaê - Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

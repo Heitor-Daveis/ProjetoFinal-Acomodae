@@ -1,0 +1,31 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::main})}">
+<body>
+    <main class="container">
+        <section class="hero">
+
+            <h2>Hospedagens</h2>
+
+            <p th:if="${mensagem}" th:text="${mensagem}"></p>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descrição</th>
+                    <th>Localização</th>
+                    <th>Preço por noite (R$)</th>
+                    <th>Capacidade</th>
+                </tr>
+                <tr th:each="hospedagem : ${hospedagens}">
+                    <td th:text="${hospedagem.anfitriao != null ? hospedagem.anfitriao.id : 'Sem anfitrião'}"></td>
+                    <td th:text="${hospedagem.titulo}"></td>
+                    <td th:text="${hospedagem.descricao}"></td>
+                    <td th:text="${hospedagem.localizacao}"></td>
+                    <td th:text="${hospedagem.precoNoite}"></td>
+                    <td th:text="${hospedagem.capacidadeHospede}"></td>
+                </tr>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

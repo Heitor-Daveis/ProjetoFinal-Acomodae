@@ -1,0 +1,38 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::main})}">
+<body>
+    <main class="container">
+        <section class="hero">
+            <h2>Cadastro de reservas</h2>
+
+            <p class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></p>
+
+            <form action="/reservas/cadastro" method="post" class="form-grid">
+                <div class="form-group">
+                    <label for="idHospedagem">Hospedagem:</label>
+                    <select id="idHospedagem" name="idHospedagem" required>
+                        <option value="" disabled selected>Selecione uma hospedagem</option>
+                        <option th:each="h : ${hospedagens}" 
+                                th:value="${h.id}" 
+                                th:text="${h.titulo + ' - R$ ' + h.precoNoite + '/noite'}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataHoraEntrada">Data e hora de entrada:</label>
+                    <input type="datetime-local" id="dataHoraEntrada" name="dataHoraEntrada" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataHoraSaida">Data e hora de saída:</label>
+                    <input type="datetime-local" id="dataHoraSaida" name="dataHoraSaida" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Cadastrar reserva</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

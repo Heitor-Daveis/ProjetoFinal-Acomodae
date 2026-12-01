@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <title th:text="${hospedagem != null} ? 'Editar Hospedagem' : 'Cadastro de Hospedagem'">Cadastro de Hospedagem</title>
+</head>
+<body>
+    <header>
+        <h1 class="titulo" href="/">Acomodaê</h1>
+    
+        <div class="menu-inicio" href="menu">
+            <ul>
+                <li><a href="/hospedagens/hospedagem">Hospedagens</a></li>
+
+                <li th:if="${session.usuario != null and session.usuario.tipoUsuario.name() == 'Anfitriao'}">
+                    <a href="/hospedagens/cadastro">Nova hospedagem</a>
+                </li>
+
+                <li th:if="${session.usuario != null and session.usuario.tipoUsuario.name() == 'Anfitriao'}">
+                    <a href="/reservas/lista">Lista de reservas</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/reservas/cadastro">Nova reserva</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a th:href="@{/usuarios/atualizar}">Minha Conta</a>
+                </li>
+
+                <li th:if="${session.usuario != null}">
+                    <a href="/usuarios/logout">Sair</a>
+                </li>
+
+                <li th:if="${session.usuario == null}">
+                    <a href="/usuarios/cadastro">Novo usuário</a>
+                </li>
+
+                <li th:if="${session.usuario == null}">
+                    <a href="/usuarios/login">Entrar</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2 th:text="${hospedagem != null} ? 'Editar Hospedagem' : 'Cadastrar Hospedagem'">Cadastrar Hospedagem</h2>
+            <h3 th:if="${mensagem}" th:text="${mensagem}"></h3>
+
+
+            <form th:action="${hospedagem != null} ? @{/hospedagens/atualizar/{id}(id=${hospedagem.id})} : @{/hospedagens/cadastro}" method="post" class="form-grid">
+                <div class="form-group">
+                    <label for="titulo">Título:</label>
+                    <input type="text" name="titulo" id="titulo" th:value="${hospedagem != null ? hospedagem.titulo : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="descricao">Descrição:</label>
+                    <input type="text" name="descricao" id="descricao" th:value="${hospedagem != null ? hospedagem.descricao : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="preco">Valor por noite: </label>
+                    <input type="text" name="preco" id="preco" th:value="${hospedagem != null ? hospedagem.precoNoite : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="localizacao">Localização:</label>
+                    <input type="text" name="localizacao" id="localizacao" th:value="${hospedagem != null ? hospedagem.localizacao : ''}" required/>
+                </div>
+                <div class="form-group">
+                    <label for="capacidade">Capacidade:</label>
+                    <input type="text" name="capacidade" id="capacidade" th:value="${hospedagem != null ? hospedagem.capacidadeHospede : ''}" required/>
+                </div>    
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" th:text="${hospedagem != null} ? 'Salvar Alterações' : 'Salvar'">Salvar</button>
+                    <a href="/hospedagens/hospedagem" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Acomodaê - Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

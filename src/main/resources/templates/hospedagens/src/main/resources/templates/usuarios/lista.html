@@ -1,0 +1,30 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::main})}">
+    <body>
+        <main class="container">
+        <section class="hero">
+            <section class="card">
+                <h2>Usuários Cadastrados</h2>
+                <table class="data-table">
+                    <p th:if="${mensagem}" th:text="${mensagem}"></p>
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Tipo Usuário</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="usuario : ${usuarios}">
+                            <td th:text="${usuario.nome}">Nome1</td>
+                            <td th:text="${usuario.email}">email1@teste.com</td>
+                            <td th:text="${usuario.telefone}">123456</td>
+                            <td th:text="${usuario.tipoUsuario}">123456</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </body>
+</html>
