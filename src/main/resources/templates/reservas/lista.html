@@ -52,7 +52,7 @@
                                         <button type="submit" name="status" value="cancelada" class="btn btn-secondary btn-sm">Cancelar</button>
                                     </form>
 
-                                    <a th:if="${usuario != null and (reserva.hospedagem.anfitriao.id == usuario.id or reserva.usuario.id == usuario.id)}"
+                                    <a th:if="${usuario != null and usuario.id != null and(reserva.hospedagem != null and reserva.hospedagem.anfitriao != null or (reserva.usuario.id == usuario.id))}"
                                        th:href="@{/reservas/remover/{id}(id=${reserva.id})}"
                                        class="btn btn-danger btn-sm"
                                        onclick="return confirm('Tem certeza que deseja remover esta reserva?');">
