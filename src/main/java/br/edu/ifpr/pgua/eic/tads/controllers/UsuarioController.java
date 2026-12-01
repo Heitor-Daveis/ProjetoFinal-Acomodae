@@ -82,9 +82,7 @@ public class UsuarioController {
         String senha = ctx.formParam("senha");
 
         String tipoStr = ctx.formParam("tipoUsuario");
-        TipoUsuario tipoUsuario = (tipoStr != null && !tipoStr.isEmpty()) 
-                ? TipoUsuario.valueOf(tipoStr) 
-                : usuarioLogado.getTipoUsuario();
+        TipoUsuario tipoUsuario = (tipoStr != null && !tipoStr.isEmpty()) ? TipoUsuario.valueOf(tipoStr) : usuarioLogado.getTipoUsuario();
 
         Resultado<Usuario> res = repositorio.atualizar(id, nome, telefone, email, senha, tipoUsuario);
 

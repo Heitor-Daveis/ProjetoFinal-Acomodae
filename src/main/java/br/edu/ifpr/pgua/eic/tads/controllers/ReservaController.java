@@ -1,12 +1,6 @@
 package br.edu.ifpr.pgua.eic.tads.controllers;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,12 +9,10 @@ import java.util.Map;
 
 import com.github.hugoperlin.results.Resultado;
 
-import br.edu.ifpr.pgua.eic.tads.models.FabricaConexoes;
 import br.edu.ifpr.pgua.eic.tads.models.entities.Hospedagem;
 import br.edu.ifpr.pgua.eic.tads.models.entities.Reserva;
 import br.edu.ifpr.pgua.eic.tads.models.entities.Reserva.StatusReserva;
 import br.edu.ifpr.pgua.eic.tads.models.entities.Usuario;
-import br.edu.ifpr.pgua.eic.tads.models.entities.Usuario.TipoUsuario;
 import br.edu.ifpr.pgua.eic.tads.models.repositories.HospedagemRepository;
 import br.edu.ifpr.pgua.eic.tads.models.repositories.ReservaRepository;
 import io.javalin.http.Context;
