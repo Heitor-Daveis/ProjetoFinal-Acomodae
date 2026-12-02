@@ -67,7 +67,7 @@ public class ReservaDaoImpl implements ReservaDao {
     ArrayList<Reserva> lista = new ArrayList<>();
 
     try (Connection con = fabrica.getConnection()) {
-        String sql = "SELECT r.*, h.titulo AS titulo_hospedagem, u.nome AS nome_hospede " +
+        String sql = "SELECT r.*, h.titulo AS titulo_hospedagem, h.usuario_anfitriao AS id_anfitriao, u.nome AS nome_hospede " +
                      "FROM acomodae_reserva r " +
                      "INNER JOIN acomodae_hospedagem h ON r.id_hospedagem = h.id_hospedagem " +
                      "INNER JOIN acomodae_usuario u ON r.id_usuario = u.id_usuario";
@@ -80,6 +80,7 @@ public class ReservaDaoImpl implements ReservaDao {
             int idHospedagem = rs.getInt("id_hospedagem");
             int idUsuario = rs.getInt("id_usuario");
             String tituloHospedagem = rs.getString("titulo_hospedagem");
+            int idAnfitriao = rs.getInt("id_anfitriao");
             String nomeHospede = rs.getString("nome_hospede");
 
             LocalDate dataEntrada = rs.getDate("data_entrada").toLocalDate();
@@ -104,7 +105,8 @@ public class ReservaDaoImpl implements ReservaDao {
                 statusReserva = StatusReserva.pendente;
             }
 
-            Hospedagem hospedagem = new Hospedagem(idHospedagem, null, tituloHospedagem, null, 0, null, 0, null);
+            Usuario anfitriao = new Usuario(idAnfitriao, null, null, null, null, TipoUsuario.Anfitriao, null);
+            Hospedagem hospedagem = new Hospedagem(idHospedagem, anfitriao, tituloHospedagem, null, 0, null, 0, null);
             Usuario usuario = new Usuario(idUsuario, nomeHospede, null, null, null, TipoUsuario.Hospede, null);
 
             Reserva r = new Reserva(id, hospedagem, usuario, dataHoraEntrada, dataHoraSaida, valorTotal, statusReserva, dataCriacao);
@@ -121,7 +123,7 @@ public class ReservaDaoImpl implements ReservaDao {
 
     @Override
     public Resultado<Reserva> buscarId(int id) {
-    String sql = "SELECT FROM acomodae_reserva WHERE id_reserva=?";
+    String sql = "SELECT * FROM acomodae_reserva WHERE id_reserva=?";
 
         try(Connection con = fabrica.getConnection()){
             PreparedStatement pstm = con.prepareStatement(sql);
@@ -145,7 +147,7 @@ public class ReservaDaoImpl implements ReservaDao {
 
                 LocalDateTime dataCriacao = rs.getTimestamp("data_criacao").toLocalDateTime();
                 
-                String statusR = rs.getString("status");
+                String statusR = rs.getString("status_reserva");
                 StatusReserva statusReserva;
 
                     if(statusR.equalsIgnoreCase("confirmada")){
@@ -223,8 +225,4 @@ public class ReservaDaoImpl implements ReservaDao {
         }
     }
 
-} 
-
-    
-    
-
+}

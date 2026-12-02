@@ -108,7 +108,8 @@ public class ReservaController {
                     if(r.getUsuario() != null && r.getUsuario().getId() == usuarioLogado.getId()){
                         minhasReservas.add(r);
                     }
-                } dados.put("reservas", minhasReservas);
+                }
+                dados.put("reservas", minhasReservas);
             } else {
                 List<Reserva> reservasDoAnfitriao = new ArrayList<>();
                 for (Reserva r : todas) {
@@ -116,13 +117,13 @@ public class ReservaController {
                             && r.getHospedagem().getAnfitriao().getId() == usuarioLogado.getId()) {
                         reservasDoAnfitriao.add(r);
                     }
-                    else {
-                    System.out.println("Erro ao listar reservas " + res.getMsg());
-                    dados.put("mensagem", res.getMsg()); }
-                }   
+                }
+                dados.put("reservas", reservasDoAnfitriao);
             }
-        }            
-                    
+        } else {
+            dados.put("mensagem", res.getMsg());
+        }
+
         ctx.render("/reservas/lista", dados);
     }
 
